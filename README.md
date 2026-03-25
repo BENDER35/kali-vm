@@ -317,4 +317,4 @@ This is possible by giving the option `--debug-shell` to debos: `./build.sh [...
 
 ### ovf not compatible with VMware ESXI
 
-This is a known issue, refer to <https://gitlab.com/kalilinux/build-scripts/kali-vm/-/issues/25#note_1301070132> for a workaround.
+This is a known issue, refer to <https://gitlab.com/kalilinux/build-scripts/kali-vm/-/work_items/25#note_1301070132> for a workaround.
