@@ -23,7 +23,7 @@
 architecture: {{ $arch }}
 
 actions:
-{{ if and $rootfs $imagename }}
+{{ if and $rootfs (ne $variant "rootfs") }}
   - description: "Unpack {{ $rootfs }}.tar.gz"
     action: unpack
     file: {{ $rootfs }}.tar.gz
@@ -45,7 +45,7 @@ actions:
       username: {{ $username }}
 {{ end }}
 
-{{ if $imagename }}
+{{ if ne $variant "rootfs" }}
   - action: recipe
     recipe: image.yaml
     variables:
