@@ -20,26 +20,26 @@ while [ $# -gt 0 ]; do
     shift
 done
 
-cd $ARTIFACTDIR
+cd "$ARTIFACTDIR"
 
 info "Generate $image.vmdk"
-qemu-img convert -O vmdk -o subformat=streamOptimized $image.raw $image.vmdk
+qemu-img convert -O vmdk -o subformat=streamOptimized "$image.raw" "$image.vmdk"
 
-[ $keep -eq 1 ] || rm -f $image.raw
+[ $keep -eq 1 ] || rm -f "$image.raw"
 
 info "Generate $image.ovf"
-$SCRIPTSDIR/generate-ovf.sh $image.vmdk
+"$SCRIPTSDIR/generate-ovf.sh" "$image.vmdk"
 
 info "Generate $image.mf"
-$SCRIPTSDIR/generate-mf.sh $image.ovf $image.vmdk
+"$SCRIPTSDIR/generate-mf.sh" "$image.ovf" "$image.vmdk"
 
 # An OVA is simply a tar archive. The .ovf must come first,
 # then the .mf comes either second or last. For details,
 # refer to the OVF spec: https://www.dmtf.org/dsp/DSP0243.
 info "Generate $image.ova"
-tar -cvf $image.ova $image.ovf $image.vmdk $image.mf
+tar -cvf "$image.ova" "$image.ovf" "$image.vmdk" "$image.mf"
 
-[ $keep -eq 1 ] || rm -f $image.ovf $image.vmdk $image.mf
+[ $keep -eq 1 ] || rm -f "$image.ovf" "$image.vmdk" "$image.mf"
 
 # Since the disk is already compressed (streamOptimized means
 # deflate compression with zlib),  there's nothing to gain by
@@ -48,6 +48,6 @@ if [ $zip -eq 1 ]; then
     info "Disk already compressed, ignoring -z option"
 fi
 
-for fn in $image.*; do
-    [ $(stat -c %Y $fn) -ge $START_TIME ] && echo $fn || :
+for fn in "$image".*; do
+    [ "$(stat -c %Y "$fn")" -ge "$START_TIME" ] && echo "$fn" || :
 done > .artifacts

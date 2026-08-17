@@ -19,8 +19,8 @@ fi
 
 # Find the root disk, make sure that GRUB is installed there
 ROOTDISK=$(findmnt -n -o SOURCE / | sed "s/[0-9]*$//")
-ROOTDISK=$(realpath $ROOTDISK)
-if ! dd if=$ROOTDISK bs=512 count=1 2>/dev/null | grep -a -q GRUB; then
+ROOTDISK=$(realpath "$ROOTDISK")
+if ! dd if="$ROOTDISK" bs=512 count=1 2>/dev/null | grep -a -q GRUB; then
 	echo "Detected rootdisk=$ROOTDISK, but GRUB doesn't seem to be installed." >&2
 	exit 1
 fi

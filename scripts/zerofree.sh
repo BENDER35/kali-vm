@@ -6,12 +6,12 @@
 
 set -eu
 
-lsblk --raw -no path,fstype,label $IMAGE | grep -w 'ext[2-4]' \
+lsblk --raw -no path,fstype,label "$IMAGE" | grep -w 'ext[2-4]' \
 | while read -r blockdev fstype label; do
     echo "INFO: Zero free on $blockdev (label=$label, fs=$fstype)"
-    mntpoint=$(findmnt -no target $blockdev)
+    mntpoint=$(findmnt -no target "$blockdev")
     if [ "$mntpoint" ]; then
-        mount -v -o remount,ro $blockdev
+        mount -v -o remount,ro "$blockdev"
     fi
-    zerofree -v $blockdev
+    zerofree -v "$blockdev"
 done

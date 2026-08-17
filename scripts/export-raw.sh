@@ -17,23 +17,23 @@ while [ $# -gt 0 ]; do
     shift
 done
 
-cd $ARTIFACTDIR
+cd "$ARTIFACTDIR"
 
 info "Rename to $image.img"
-mv -v $image.raw $image.img
-touch $image.img
+mv -v "$image.raw" "$image.img"
+touch "$image.img"
 
 if [ $zip -eq 1 ]; then
     info "Dig holes in the sparse file"
-    fallocate -v --dig-holes $image.img
+    fallocate -v --dig-holes "$image.img"
 
     info "Create bmap file $image.img.bmap"
-    bmaptool create $image.img > $image.img.bmap
+    bmaptool create "$image.img" > "$image.img.bmap"
 
     info "Compress to $image.img.xz"
-    xz -f $image.img
+    xz -f "$image.img"
 fi
 
-for fn in $image.*; do
-    [ $(stat -c %Y $fn) -ge $START_TIME ] && echo $fn || :
+for fn in "$image".*; do
+    [ "$(stat -c %Y "$fn")" -ge "$START_TIME" ] && echo "$fn" || :
 done > .artifacts

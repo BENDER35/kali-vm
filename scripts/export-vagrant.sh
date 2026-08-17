@@ -11,9 +11,11 @@ fail() { echo "$@" >&2; exit 1; }
 image=
 variant=
 keep=0
+# shellcheck disable=SC2034  # -z is accepted for CLI parity with the other export-*.sh scripts, unused here
 zip=0
 
 while [ $# -gt 0 ]; do
+    # shellcheck disable=SC2034  # zip is kept for CLI parity with the other export-*.sh scripts, unused here
     case $1 in
         -k) keep=1 ;;
         -z) zip=1 ;;
@@ -176,8 +178,8 @@ EOF
 
 info "Compress to $image.box"
 cd "$WORKSPACEDIR/"
-tar -czf "$ARTIFACTDIR/$image.box" *
+tar -czf "$ARTIFACTDIR/$image.box" ./*
 
-[ $keep -eq 1 ] || rm -rf "$WORKSPACEDIR/"
+[ $keep -eq 1 ] || rm -rf "${WORKSPACEDIR:?}/"
 
 echo "$image.box" > "$ARTIFACTDIR/.artifacts"

@@ -13,7 +13,7 @@ case $swaptype in
         ;;
     partition)
         # assume swap is the last partition
-        swapdev=$(lsblk --raw -no path $IMAGE | tail -n 1)
+        swapdev=$(lsblk --raw -no path "$IMAGE" | tail -n 1)
         ;;
     none)
         ;;
@@ -26,8 +26,8 @@ esac
 if [ "$swapdev" ]; then
     echo "INFO: Setting up swap partition $swapdev"
 
-    mkswap -L swap $swapdev
-    uuid=$(swaplabel $swapdev | sed -n 's/^UUID: *//p')
+    mkswap -L swap "$swapdev"
+    uuid=$(swaplabel "$swapdev" | sed -n 's/^UUID: *//p')
     if [ ${#uuid} != 36 ]; then
         echo "ERROR: failed to get swap UUID"
         exit 1
@@ -39,9 +39,9 @@ if [ "$swapdev" ]; then
 elif [ "$swapfile" ]; then
     echo "INFO: Setting up swap file $swapfile"
 
-    fallocate -v -l $swapsize $swapfile
-    chmod 600 $swapfile
-    mkswap $swapfile
+    fallocate -v -l "$swapsize" "$swapfile"
+    chmod 600 "$swapfile"
+    mkswap "$swapfile"
     echo "$swapfile none swap defaults 0 0" >> /etc/fstab
 
     # I don't think there's a way to resume from a swap file,

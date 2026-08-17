@@ -25,7 +25,7 @@ else
     vmware="open-vm-tools"
 fi
 
-generic=$(echo $hyperv $qemu $virtualbox $vmware \
+generic=$(echo "$hyperv" "$qemu" "$virtualbox" "$vmware" \
     | sed "s/ \+/\n/g" | LC_ALL=C sort -u \
     | awk 'ORS=" "' | sed "s/ *$//")
 
@@ -44,5 +44,6 @@ esac
 export DEBIAN_FRONTEND=noninteractive
 
 apt-get update
+# shellcheck disable=SC2086  # $pkgs is intentionally word-split into multiple package names
 apt-get install -y $pkgs
 apt-get clean
