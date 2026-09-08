@@ -7,6 +7,12 @@ if ! [ -e /etc/default/keyboard ]; then
     exit 0
 fi
 
+## Debian package: xkb-data
+if ! [ -e /usr/share/X11/xkb/rules/xorg.lst ]; then
+    echo "ERROR: keyboard layout could not be found"
+    exit 0
+fi
+
 IFS='/' read -r layouts model variants options <<< "$1"
 
 if [[ -n "$layouts" ]]; then
