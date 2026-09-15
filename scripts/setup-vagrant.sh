@@ -27,6 +27,10 @@ echo "${username}:${username}" | chpasswd
 info "Set ${username} insecure public SSH key"
 mkdir -pv "/home/${username}/.ssh"
 wget -O "/home/${username}/.ssh/authorized_keys" https://raw.githubusercontent.com/hashicorp/vagrant/master/keys/vagrant.pub
+[ -s "/home/${username}/.ssh/authorized_keys" ] \
+  || { echo "ERROR: Empty authorized_keys from raw.githubusercontent.com" >&2; exit 1; }
+grep -q "^ssh-" "/home/${username}/.ssh/authorized_keys" \
+  || { echo "ERROR: authorized_keys is not an SSH public key" >&2; exit 1; }
 chmod -v 0700 "/home/${username}/.ssh/"
 chmod -v 0600 "/home/${username}/.ssh/authorized_keys"
 chown -Rv "${username}:${username}" "/home/${username}/.ssh/"
