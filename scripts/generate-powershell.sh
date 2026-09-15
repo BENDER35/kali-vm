@@ -4,6 +4,9 @@ set -eu
 
 # Validate arguments
 
+fail() { echo "$@" >&2; exit 1; }
+usage() { fail "Usage: $(basename "$0") VHDX NAME"; }
+
 [ $# -eq 2 ] || usage
 
 disk_path=$1
