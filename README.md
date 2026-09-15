@@ -177,6 +177,8 @@ VM options:
   -L, --locale LOCALE          Set locale (default: en_US.UTF-8)
   -P, --packages PKGS          Install extra packages (comma/space separated list)
   -s, --size SIZE              Size of the disk image in GB (default: 86)
+  -S, --swap SWAP              Swap as a partition, a file, or none (default: file)
+                               Supported: partition file none
   -T, --toolset TOOLSET        The selection of tools to include in the image (default: default)
                                Supported: default everything headless large none
   -U, --userpass USERPASS      Username and password, separated by a colon (default: kali:kali)
@@ -270,6 +272,7 @@ $ ./build.sh
 ┃  * Hostname            : kali
 ┃  * Keyboard            : us
 ┃  * Locale              : en_US.UTF-8
+┃  * Swap                : file
 ┃  * Timezone            : America/New_York
 ┃  * Toolset             : default
 ┃  * UEFI                : false

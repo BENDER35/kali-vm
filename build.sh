@@ -48,6 +48,7 @@ DEFAULT_MEMORY="4G"   # 2G isn't enough, which is debos's default
 DEFAULT_OUT_DIR="${PWD}/output"
 DEFAULT_PACKAGES=
 DEFAULT_SCRATCHSIZE="45G"
+DEFAULT_SWAP="file"
 DEFAULT_SIZE="86"
 DEFAULT_TIMEZONE="America/New_York"
 DEFAULT_TOOLSET="default"   # Its value depends on ${DESKTOP}  See: default_toolset()
@@ -78,6 +79,7 @@ ROOTFS="${ROOTFS:-}"
 SCRATCHPAD_DIR="${SCRATCHPAD_DIR:-}"   # Build working directory. This is also debos/fakemachine's TMPDIR variable
 SCRATCHSIZE="${SCRATCHSIZE:-$DEFAULT_SCRATCHSIZE}"
 SIZE="${SIZE:-$DEFAULT_SIZE}"
+SWAP="${SWAP:-$DEFAULT_SWAP}"
 TIMEZONE="${TIMEZONE:-$DEFAULT_TIMEZONE}"
 TOOLSET="${TOOLSET:-$DEFAULT_TOOLSET}"
 UEFI=
@@ -97,6 +99,7 @@ DETECTED_CACHING_PROXY=
 SUPPORTED_ARCHITECTURES="amd64"
 SUPPORTED_BRANCHES="kali-rolling kali-dev kali-last-snapshot"
 SUPPORTED_DESKTOPS="xfce e17 gnome i3 kde lxde mate none"
+SUPPORTED_SWAP="partition file none"
 SUPPORTED_FORMATS="hyperv ova ovf qemu raw vagrant virtualbox vmware"
 SUPPORTED_TOOLSETS="default everything headless large none"
 SUPPORTED_VARIANTS="generic hyperv qemu rootfs virtualbox vmware"
@@ -140,6 +143,8 @@ ${PROJECT} options:
   -L, --locale LOCALE          Set locale (default: $( b "${DEFAULT_LOCALE}" ))
   -P, --packages PKGS          Install extra packages (comma/space separated list)
   -s, --size SIZE              Size of the disk image in GB (default: $( b "${DEFAULT_SIZE}" ))
+  -S, --swap SWAP              Swap as a partition, a file, or none (default: $( b "${DEFAULT_SWAP}" ))
+                               Supported: ${SUPPORTED_SWAP}
   -T, --toolset TOOLSET        The selection of tools to include in the ${PLATFORM} (default: $( b "$( default_toolset )" ))
                                Supported: ${SUPPORTED_TOOLSETS}
   -U, --userpass USERPASS      Username and password, separated by a colon (default: $( b "${DEFAULT_USERPASS}" ))
@@ -378,6 +383,7 @@ create_image() {
     -t password:"${PASSWORD}" \
     -t rootfs:"${ROOTFS}" \
     -t timezone:"${TIMEZONE}" \
+    -t swap:"${SWAP}" \
     -t toolset:"${TOOLSET}" \
     -t uefi:"${UEFI}" \
     -t username:"${USERNAME}" \
@@ -576,6 +582,7 @@ while [ "${#}" -gt 0 ]; do
     -P|--packages)         require_arg "${1}" "${2:-}"; PACKAGES="${PACKAGES} ${2}"; shift 2 ;;
     -r|--rootfs)           require_arg "${1}" "${2:-}"; ROOTFS="${2}";               shift 2 ;;
     -s|--size)             require_arg "${1}" "${2:-}"; SIZE="${2}";                 shift 2 ;;
+    -S|--swap)             require_arg "${1}" "${2:-}"; SWAP="${2}";                 shift 2 ;;
     -T|--toolset)          require_arg "${1}" "${2:-}"; TOOLSET="${2}";              shift 2 ;;
     -U|--userpass)         require_arg "${1}" "${2:-}"; USERPASS="${2}";             shift 2 ;;
     -v|--variant)          require_arg "${1}" "${2:-}"; VARIANT="${2}";              shift 2 ;;
@@ -794,6 +801,9 @@ fi
 in_list "${ARCH}" "${SUPPORTED_ARCHITECTURES}" \
   || fail_invalid -a "${ARCH}"
 
+in_list "${SWAP}" "${SUPPORTED_SWAP}" \
+  || fail_invalid -S "${SWAP}"
+
 in_list "${VARIANT}" "${SUPPORTED_VARIANTS}" \
   || fail_invalid -v "${VARIANT}"
 
@@ -880,6 +890,7 @@ point "Disk size           : $( b "${SIZE}" )"
 point "Hostname            : $( b "${KALI_HOSTNAME}" )"
 point "Keyboard            : $( b "${KEYBOARD}" )"
 point "Locale              : $( b "${LOCALE}" )"
+point "Swap                : $( b "${SWAP}" )"
 point "Timezone            : $( b "${TIMEZONE}" )"
 point "Toolset             : $( b "${TOOLSET}" )"
 point "UEFI                : $( b "${UEFI:-false}" )"

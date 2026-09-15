@@ -6,6 +6,7 @@
 {{- $keep := .keep }}
 {{- $mirror := .mirror }}
 {{- $rootfs := .rootfs }}
+{{- $swap := .swap }}
 {{- $uefi := .uefi }}
 {{- $variant := .variant }}
 {{- $zip := .zip }}
@@ -54,6 +55,7 @@ actions:
       imagename: {{ $imagename }}
       imagesize: {{ $imagesize }}
       keep: {{ $keep }}
+      swap: {{ $swap }}
       uefi: {{ $uefi }}
       variant: {{ $variant }}
       zip: {{ $zip }}

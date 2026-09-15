@@ -7,8 +7,7 @@
 {{- $variant := .variant }}
 {{- $zip := .zip }}
 
-# either of: partition, file, none
-{{- $swap := "file" }}
+{{- $swap := .swap }}
 {{- $swapsize := "1GB" }}
 
 {{- $rootend := "100%" }}
