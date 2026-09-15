@@ -112,8 +112,10 @@ case $variant in
     virtualbox)
         provider=virtualbox
         vagrantfile=$vagrantfile_virtualbox
+        [ $keep -eq 1 ] && _keep=-k || _keep=
         info "Generate $image.vmdk, box.ovf and box.mf"
-        "$SCRIPTSDIR/export-ovf.sh" -V "$ARTIFACTDIR/$image"
+        # shellcheck disable=SC2086   # $_keep is empty or -k - the word-splitting is the point
+        "$SCRIPTSDIR/export-ovf.sh" $_keep -V "$ARTIFACTDIR/$image"   # Forward -k/--keep
         sed -i 's/(kali-linux-.*\.ovf)/(box.ovf)/' "$ARTIFACTDIR/$image.mf"
         mv -v "$ARTIFACTDIR/$image.ovf"  "$WORKSPACEDIR/box.ovf"
         mv -v "$ARTIFACTDIR/$image.mf"   "$WORKSPACEDIR/box.mf"
