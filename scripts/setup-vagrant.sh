@@ -1,5 +1,6 @@
 #!/usr/bin/env sh
 ## REF: https://www.vagrantup.com/docs/boxes/base.html
+set -eu
 
 username=${1:-vagrant}
 
