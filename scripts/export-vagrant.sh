@@ -11,9 +11,11 @@ fail() { echo "$@" >&2; exit 1; }
 image=
 variant=
 keep=0
+# shellcheck disable=SC2034  # -z is accepted for CLI parity with the other export-*.sh scripts, unused here
 zip=0
 
 while [ $# -gt 0 ]; do
+    # shellcheck disable=SC2034  # zip is kept for CLI parity with the other export-*.sh scripts, unused here
     case $1 in
         -k) keep=1 ;;
         -z) zip=1 ;;
@@ -110,8 +112,10 @@ case $variant in
     virtualbox)
         provider=virtualbox
         vagrantfile=$vagrantfile_virtualbox
+        [ $keep -eq 1 ] && _keep=-k || _keep=
         info "Generate $image.vmdk, box.ovf and box.mf"
-        "$SCRIPTSDIR/export-ovf.sh" -V "$ARTIFACTDIR/$image"
+        # shellcheck disable=SC2086   # $_keep is empty or -k - the word-splitting is the point
+        "$SCRIPTSDIR/export-ovf.sh" $_keep -V "$ARTIFACTDIR/$image"   # Forward -k/--keep
         sed -i 's/(kali-linux-.*\.ovf)/(box.ovf)/' "$ARTIFACTDIR/$image.mf"
         mv -v "$ARTIFACTDIR/$image.ovf"  "$WORKSPACEDIR/box.ovf"
         mv -v "$ARTIFACTDIR/$image.mf"   "$WORKSPACEDIR/box.mf"
@@ -176,8 +180,8 @@ EOF
 
 info "Compress to $image.box"
 cd "$WORKSPACEDIR/"
-tar -czf "$ARTIFACTDIR/$image.box" *
+tar -czf "$ARTIFACTDIR/$image.box" ./*
 
-[ $keep -eq 1 ] || rm -rf "$WORKSPACEDIR/"
+[ $keep -eq 1 ] || rm -rf "${WORKSPACEDIR:?}/"
 
 echo "$image.box" > "$ARTIFACTDIR/.artifacts"

@@ -20,12 +20,12 @@ while [ $# -gt 0 ]; do
     shift
 done
 
-cd $ARTIFACTDIR
+cd "$ARTIFACTDIR"
 
 info "Generate $image.vhdx"
-qemu-img convert -O vhdx $image.raw $image.vhdx
+qemu-img convert -O vhdx "$image.raw" "$image.vhdx"
 
-[ $keep -eq 1 ] || rm -f $image.raw
+[ $keep -eq 1 ] || rm -f "$image.raw"
 
 info "Create install-vm.bat"
 cat << 'EOF' > install-vm.bat
@@ -94,19 +94,19 @@ pause
 EOF
 
 info "Generate create-vm.ps1"
-$SCRIPTSDIR/generate-powershell.sh $image.vhdx create-vm.ps1
+"$SCRIPTSDIR/generate-powershell.sh" "$image.vhdx" create-vm.ps1
 
 # Set Windows EOL (\r\n) to make notepad.exe happy
 sed -i 's/\r*$/\r/g' install-vm.bat create-vm.ps1
 
 if [ $zip -eq 1 ]; then
     info "Compress to $image.7z"
-    mkdir $image
-    mv $image.vhdx install-vm.bat create-vm.ps1 $image
-    7zr a -sdel -mx=9 $image.7z $image
+    mkdir "$image"
+    mv "$image.vhdx" install-vm.bat create-vm.ps1 "$image"
+    7zr a -sdel -mx=9 "$image.7z" "$image"
 fi
 
-for fn in create-vm.ps1 install-vm.bat $image.*; do
-    [ -e $fn ] || continue
-    [ $(stat -c %Y $fn) -ge $START_TIME ] && echo $fn || :
+for fn in create-vm.ps1 install-vm.bat "$image".*; do
+    [ -e "$fn" ] || continue
+    [ "$(stat -c %Y "$fn")" -ge "$START_TIME" ] && echo "$fn" || :
 done > .artifacts

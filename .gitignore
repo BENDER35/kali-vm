@@ -1,1 +1,8 @@
-/images/
+# Build output
+output/
+
+## macOS
+.DS_Store
+
+## debos/fakemachine artifacts
+fake-scratch.img*

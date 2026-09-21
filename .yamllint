@@ -1,0 +1,14 @@
+---
+
+extends: default
+rules:
+  comments:
+    require-starting-space: false
+  line-length:
+    max: 300
+    level: warning
+## ./*.yaml: debos Go-template recipes ({{ ... }}), not parseable as plain YAML
+ignore: |
+  image.yaml
+  rootfs.yaml
+  main.yaml
