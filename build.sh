@@ -776,8 +776,9 @@ PACKAGES="${PACKAGES%, }"
 unset _pkgs
 
 ## Prepare build artifact names
+## Allowing ${VERSION,,} to be uppercase for weekly image builds
 if [ "${VARIANT}" = "rootfs" ]; then
-  ROOTFS="rootfs-${VERSION,,}-${ARCH,,}"
+  ROOTFS="rootfs-${VERSION}-${ARCH,,}"
 
   ## Filename structure for final file
   OUT_FILENAME="${ROOTFS}.tar.gz"
@@ -787,7 +788,7 @@ else
   fi
 
   ## Filename structure for final file
-  OUT_FILENAME="kali-linux-${VERSION,,}-${VARIANT,,}-${ARCH,,}"
+  OUT_FILENAME="kali-linux-${VERSION}-${VARIANT,,}-${ARCH,,}"
 fi
 
 ## Validate options against the supported lists (both rootfs & image)
