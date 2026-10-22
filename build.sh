@@ -781,15 +781,15 @@ unset _pkgs
 ##   Allowing ${VERSION,,} to be uppercase for weekly image builds
 if [ "${VARIANT}" = "rootfs" ]; then
   ROOTFS="rootfs-${VERSION}-${ARCH,,}"
+elif [ -n "${ROOTFS}" ]; then
+  ROOTFS="${ROOTFS%.tar.*}"
+fi
 
-  ## Filename structure for final file
+## Filename structure for final file
+##   Allowing ${VERSION,,} to be uppercase for weekly image builds
+if [ "${VARIANT}" = "rootfs" ]; then
   OUT_FILENAME="${ROOTFS}.tar.gz"
 else
-  if [ -n "${ROOTFS}" ]; then
-    ROOTFS="${ROOTFS%.tar.*}"
-  fi
-
-  ## Filename structure for final file
   OUT_FILENAME="kali-linux-${VERSION}-${VARIANT,,}-${ARCH,,}"
 fi
 
