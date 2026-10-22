@@ -365,7 +365,9 @@ create_image() {
 
   ## debos/fakemachine reads $TMPDIR directly for its scratchpad (temp/working dir/artifacts)
   ##   ./fake-scratch.img.* is always in ${PWD}
-  [ -n "${SCRATCHPAD_DIR}" ] && export TMPDIR="${SCRATCHPAD_DIR}"
+  [ -n "${SCRATCHPAD_DIR}" ] \
+    && export TMPDIR="${SCRATCHPAD_DIR}" \
+    && mkdir -pv "${SCRATCHPAD_DIR}/"
 
   vrun debos "${@}" \
     -t arch:"${ARCH}" \
@@ -776,7 +778,7 @@ PACKAGES="${PACKAGES%, }"
 unset _pkgs
 
 ## Prepare build artifact names
-## Allowing ${VERSION,,} to be uppercase for weekly image builds
+##   Allowing ${VERSION,,} to be uppercase for weekly image builds
 if [ "${VARIANT}" = "rootfs" ]; then
   ROOTFS="rootfs-${VERSION}-${ARCH,,}"
 
