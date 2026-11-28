@@ -629,10 +629,10 @@ unset _args _found _i
 ## There is less validation done on these inputs
 
 MEMORY="$( parse_size "${MEMORY}" G )" \
-  || fail_invalid --memory "${MEMORY}" "must be a number, optionally followed by K/M/G/T (+ optional B)"
+  || fail_invalid --memory "${MEMORY}" "must be a number followed by K/M/G/T (+ optional B)"
 
 SCRATCHSIZE="$( parse_size "${SCRATCHSIZE}" G )" \
-  || fail_invalid --scratchsize "${SCRATCHSIZE}" "must be a number, optionally followed by K/M/G/T (+ optional B)"
+  || fail_invalid --scratchsize "${SCRATCHSIZE}" "must be a number followed by K/M/G/T (+ optional B)"
 
 ## Inject debos defaults for: --memory and --scratchsize (if the user didn't)
 ## The scratchsize needed to build a Kali Linux image (kali-rolling branch & Xfce desktop) from scratch (ie. in one step/build, no intermediary rootfs) as of June 2022:
